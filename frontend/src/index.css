@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-bg: #FAF8F5;
+    --color-surface: #FFFFFF;
+    --color-accent: #9B8EA8;
+    --color-accent-hover: #8A7D96;
+    --color-accent-light: #E8E3EC;
+    --color-text: #2D2A32;
+    --color-text-secondary: #6B6572;
+    --color-border: #E8E3EC;
+  }
+
+  .dark {
+    --color-bg: #1A181D;
+    --color-surface: #2D2A32;
+    --color-accent: #B8A9C9;
+    --color-accent-hover: #C9BBD9;
+    --color-accent-light: #3D3A45;
+    --color-text: #F5F3F7;
+    --color-text-secondary: #A8A0B0;
+    --color-border: #3D3A45;
+  }
+}
+
+@layer utilities {
+  .bg-bg { background-color: var(--color-bg); }
+  .bg-surface { background-color: var(--color-surface); }
+  .bg-accent { background-color: var(--color-accent); }
+  .bg-accent-light { background-color: var(--color-accent-light); }
+  .text-text { color: var(--color-text); }
+  .text-text-secondary { color: var(--color-text-secondary); }
+  .text-accent { color: var(--color-accent); }
+  .border-border { border-color: var(--color-border); }
+
+  .animate-breathing {
+    animation: breathe 4s ease-in-out infinite;
+  }
+
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite;
+  }
+
+  .gradient-mood {
+    background: linear-gradient(135deg, #7CB342 0%, #5C6BC0 50%, #FFC107 100%);
+  }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.05); opacity: 0.9; }
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 5px rgba(155, 142, 168, 0.3); }
+  50% { box-shadow: 0 0 20px rgba(155, 142, 168, 0.6); }
+}
+
+@keyframes confetti-fall {
+  0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+.confetti-piece {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  top: -10px;
+  animation: confetti-fall 3s ease-out forwards;
+}
